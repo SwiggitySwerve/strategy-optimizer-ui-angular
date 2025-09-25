@@ -1,0 +1,34 @@
+/* Progress Bar Animations - Trading Strategy Optimization Platform */
+
+/* Import design system variables */
+@import url('../design-system.css');
+
+/* Progress Bar Animations */
+@keyframes progressBar {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes progressBarStripe {
+  0% {
+    background-position: 1rem 0;
+  }
+
+  100% {
+    background-position: 0 0;
+  }
+}
+
+/* Progress Animation Classes */
+.animate-progress-bar {
+  animation: progressBar 2s ease-out;
+}
+
+.animate-progress-bar-stripe {
+  animation: progressBarStripe 1s linear infinite;
+}

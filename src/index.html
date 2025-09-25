@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TradingOptimizer</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- External CSS resources -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link id="primeng-theme" href="https://cdn.jsdelivr.net/npm/primeng@20.0.1/resources/themes/lara-light-blue/theme.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/primeng@20.0.1/resources/primeng.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/primeicons@6.0.0/primeicons.css" rel="stylesheet">
+  <script>
+    (function() {
+      try {
+        var KEY = 'trading-platform-theme';
+        var saved = localStorage.getItem(KEY);
+        var isDark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (isDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          document.body.classList.add('dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.body.classList.remove('dark');
+        }
+        var themeLink = document.getElementById('primeng-theme');
+        if (themeLink) {
+          var base = 'https://cdn.jsdelivr.net/npm/primeng@20.0.1/resources/themes/';
+          themeLink.setAttribute('href', base + (isDark ? 'lara-dark-blue' : 'lara-light-blue') + '/theme.css');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

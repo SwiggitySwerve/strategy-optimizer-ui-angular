@@ -1,0 +1,123 @@
+/* Responsive Layout - Container and Grid Systems */
+
+/* Base Mobile Styles (default) */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+.flex-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Small Mobile (320px and up) */
+@media (width >= 320px) {
+  .container {
+    max-width: 100%;
+  }
+}
+
+/* Medium Mobile (480px and up) */
+@media (width >= 480px) {
+  .container {
+    max-width: 100%;
+    padding: 0 var(--space-6);
+  }
+  
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .flex-container {
+    flex-flow: row wrap;
+  }
+}
+
+/* Large Mobile (640px and up) */
+@media (min-width: var(--breakpoint-sm)) {
+  .container {
+    max-width: 640px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .flex-container {
+    gap: var(--space-6);
+  }
+}
+
+/* Tablet (768px and up) */
+@media (min-width: var(--breakpoint-md)) {
+  .container {
+    max-width: 768px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+  
+  .flex-container {
+    gap: var(--space-8);
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: var(--breakpoint-lg)) {
+  .container {
+    max-width: 1024px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-10);
+  }
+  
+  .flex-container {
+    gap: var(--space-10);
+  }
+}
+
+/* Large Desktop (1280px and up) */
+@media (min-width: var(--breakpoint-xl)) {
+  .container {
+    max-width: 1280px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-12);
+  }
+  
+  .flex-container {
+    gap: var(--space-12);
+  }
+}
+
+/* Extra Large Desktop (1536px and up) */
+@media (min-width: var(--breakpoint-2xl)) {
+  .container {
+    max-width: 1536px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--space-16);
+  }
+  
+  .flex-container {
+    gap: var(--space-16);
+  }
+}

@@ -1,0 +1,67 @@
+/* Responsive Spacing - Padding and Margin Utilities */
+
+/* Small Mobile (320px and up) */
+@media (width >= 320px) {
+  .p-mobile {
+    padding: var(--space-2);
+  }
+  
+  .m-mobile {
+    margin: var(--space-2);
+  }
+}
+
+/* Large Mobile (640px and up) */
+@media (min-width: var(--breakpoint-sm)) {
+  .p-tablet {
+    padding: var(--space-4);
+  }
+  
+  .m-tablet {
+    margin: var(--space-4);
+  }
+}
+
+/* Tablet (768px and up) */
+@media (min-width: var(--breakpoint-md)) {
+  .p-tablet-lg {
+    padding: var(--space-6);
+  }
+  
+  .m-tablet-lg {
+    margin: var(--space-6);
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: var(--breakpoint-lg)) {
+  .p-desktop {
+    padding: var(--space-8);
+  }
+  
+  .m-desktop {
+    margin: var(--space-8);
+  }
+}
+
+/* Large Desktop (1280px and up) */
+@media (min-width: var(--breakpoint-xl)) {
+  .p-xl {
+    padding: var(--space-10);
+  }
+  
+  .m-xl {
+    margin: var(--space-10);
+  }
+}
+
+/* Extra Large Desktop (1536px and up) */
+@media (min-width: var(--breakpoint-2xl)) {
+  .p-2xl {
+    padding: var(--space-12);
+  }
+  
+  .m-2xl {
+    margin: var(--space-12);
+  }
+}

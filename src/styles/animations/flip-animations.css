@@ -1,0 +1,54 @@
+/* Flip Animations - Trading Strategy Optimization Platform */
+
+/* Import design system variables */
+@import url('../design-system.css');
+
+/* Flip Animations */
+@keyframes flipInX {
+  0% {
+    transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+    opacity: 0%;
+  }
+
+  40% {
+    transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+  }
+
+  60% {
+    transform: perspective(400px) rotate3d(1, 0, 0, 10deg);
+  }
+
+  80% {
+    transform: perspective(400px) rotate3d(1, 0, 0, -5deg);
+  }
+
+  100% {
+    transform: perspective(400px);
+    opacity: 100%;
+  }
+}
+
+@keyframes flipOutX {
+  0% {
+    transform: perspective(400px);
+  }
+
+  30% {
+    transform: perspective(400px) rotate3d(1, 0, 0, -20deg);
+    opacity: 100%;
+  }
+
+  100% {
+    transform: perspective(400px) rotate3d(1, 0, 0, 90deg);
+    opacity: 0%;
+  }
+}
+
+/* Flip Animation Classes */
+.animate-flip-in-x {
+  animation: flipInX var(--transition-slow) ease-out;
+}
+
+.animate-flip-out-x {
+  animation: flipOutX var(--transition-slow) ease-in;
+}

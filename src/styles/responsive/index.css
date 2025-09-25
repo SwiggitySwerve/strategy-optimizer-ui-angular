@@ -1,0 +1,52 @@
+/* Responsive Design Index - Trading Strategy Optimization Platform */
+
+/* Import all responsive modules */
+@import url('./layout.css');
+@import url('./typography.css');
+@import url('./spacing.css');
+@import url('./utilities.css');
+@import url('./grid.css');
+@import url('./features.css');
+
+/* Breakpoint Indicator */
+.breakpoint-indicator::after {
+  content: 'mobile';
+  position: fixed;
+  top: 0;
+  right: 0;
+  background: var(--primary-500);
+  color: white;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  z-index: var(--z-tooltip);
+}
+
+@media (min-width: var(--breakpoint-sm)) {
+  .breakpoint-indicator::after {
+    content: 'sm';
+  }
+}
+
+@media (min-width: var(--breakpoint-md)) {
+  .breakpoint-indicator::after {
+    content: 'md';
+  }
+}
+
+@media (min-width: var(--breakpoint-lg)) {
+  .breakpoint-indicator::after {
+    content: 'lg';
+  }
+}
+
+@media (min-width: var(--breakpoint-xl)) {
+  .breakpoint-indicator::after {
+    content: 'xl';
+  }
+}
+
+@media (min-width: var(--breakpoint-2xl)) {
+  .breakpoint-indicator::after {
+    content: '2xl';
+  }
+}

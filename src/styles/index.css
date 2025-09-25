@@ -1,0 +1,41 @@
+/* ===== TRADING STRATEGY OPTIMIZATION PLATFORM - MAIN STYLES ===== */
+
+/* Core Design System - Base variables and design tokens */
+@import url('./design-system.css');
+
+/* Theme System - Light/dark theme definitions */
+@import url('./themes/index.css');
+
+/* Component Base Styles - Shared component utilities */
+@import url('./components/index.css');
+
+/* Animation Library - All animation definitions */
+@import url('./animations/index.css');
+
+/* Responsive Design System - Mobile-first responsive utilities */
+@import url('./responsive/index.css');
+
+/* Utility Classes - Helper classes for common patterns */
+@import url('./utilities.css');
+
+/* ===== FEATURE-SPECIFIC STYLES ===== */
+
+/* Dashboard specific styles are imported via component styles */
+
+/* Strategy Builder specific styles are imported via component styles */
+
+/* Risk Management specific styles are imported via component styles */
+
+/* System Monitoring specific styles are imported via component styles */
+
+/* ===== LEGACY SUPPORT ===== */
+
+/* Import legacy styles for backward compatibility */
+@import url('./components.css');
+@import url('./dark-theme.css');
+
+/*
+ * Note: Legacy files (animations-original.css, responsive-original.css)
+ * are maintained for reference but should be gradually phased out
+ * as the new modular system is adopted.
+ */

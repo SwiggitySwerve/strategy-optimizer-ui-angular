@@ -1,0 +1,78 @@
+# Docker Compose configuration for Angular UI - Production Environment
+version: '3.8'
+
+services:
+  trading-optimizer-ui-prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: trading-optimizer-ui-prod
+    ports:
+      - "8080:80"
+    environment:
+      - NODE_ENV=production
+      - API_URL=https://api.trading-optimizer.com/api/v1
+      - WS_URL=wss://api.trading-optimizer.com
+      - SENTRY_DSN=${SENTRY_DSN_PRODUCTION}
+      - GA_TRACKING_ID=${GA_TRACKING_ID_PRODUCTION}
+      - LOGROCKET_APP_ID=${LOGROCKET_APP_ID}
+    networks:
+      - production-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    labels:
+      - "environment=production"
+      - "service=ui"
+      - "traefik.enable=true"
+      - "traefik.http.routers.ui-prod.rule=Host(`ui.trading-optimizer.com`)"
+      - "traefik.http.routers.ui-prod.entrypoints=websecure"
+      - "traefik.http.routers.ui-prod.tls.certresolver=letsencrypt"
+      - "traefik.http.services.ui-prod.loadbalancer.server.port=80"
+
+  # Reverse proxy for production
+  traefik-production:
+    image: traefik:v2.10
+    container_name: traefik-production
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik-production.yml:/etc/traefik/traefik.yml:ro
+      - ./ssl:/etc/ssl/certs:ro
+    networks:
+      - production-network
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.traefik.rule=Host(`traefik.trading-optimizer.com`)"
+      - "traefik.http.routers.traefik.entrypoints=websecure"
+      - "traefik.http.routers.traefik.service=api@internal"
+      - "traefik.http.routers.traefik.tls.certresolver=letsencrypt"
+
+  # Load balancer (optional)
+  nginx-lb:
+    image: nginx:1.25-alpine
+    container_name: nginx-lb-prod
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx-lb.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/ssl/certs:ro
+    depends_on:
+      - trading-optimizer-ui-prod
+    networks:
+      - production-network
+    restart: unless-stopped
+
+networks:
+  production-network:
+    driver: bridge
+    name: trading-production-network

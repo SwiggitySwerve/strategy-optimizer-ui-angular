@@ -1,0 +1,103 @@
+<div class="review-launch-step">
+  <div class="step-content">
+    <h2>Review & Launch</h2>
+    <p>Review your campaign configuration before launching the optimization.</p>
+
+    <div class="campaign-summary">
+      <!-- Campaign Basics -->
+      <div class="summary-section">
+        <h3>Campaign Basics</h3>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="label">Campaign Name:</span>
+            <span class="value">{{ campaignSummary?.campaignSetup?.name }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Description:</span>
+            <span class="value">{{ campaignSummary?.campaignSetup?.description || 'No description' }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Trading Symbol:</span>
+            <span class="value">{{ campaignSummary?.campaignSetup?.symbol }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Timeframe:</span>
+            <span class="value">{{ campaignSummary?.campaignSetup?.timeframe }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optimization Parameters -->
+      <div class="summary-section">
+        <h3>Optimization Parameters</h3>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="label">Parameters Selected:</span>
+            <span class="value">{{ campaignSummary?.strategySelection?.selectedParameters?.length || 0 }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Estimated Trials:</span>
+            <span class="value">{{ campaignSummary?.strategySelection?.estimatedTrials || 0 }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Estimated Duration:</span>
+            <span class="value">{{ campaignSummary?.strategySelection?.estimatedDuration || 'Unknown' }}</span>
+          </div>
+        </div>
+        
+                    <div class="parameter-list" *ngIf="campaignSummary?.strategySelection?.selectedParameters?.length">
+              <h4>Selected Parameters:</h4>
+              <div class="parameter-item" *ngFor="let param of campaignSummary?.strategySelection?.selectedParameters || []">
+                <span class="param-name">{{ param.parameterName }}</span>
+                <span class="param-range">{{ param.suggestedRange[0] }} - {{ param.suggestedRange[1] }}</span>
+              </div>
+            </div>
+      </div>
+
+      <!-- Optimization Settings -->
+      <div class="summary-section">
+        <h3>Optimization Settings</h3>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <span class="label">Objective:</span>
+            <span class="value">{{ getObjectiveName(campaignSummary?.optimizationSettings?.selectedObjective) }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Campaign Size:</span>
+            <span class="value">{{ getPresetName(campaignSummary?.optimizationSettings?.selectedPreset) }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="label">Date Range:</span>
+            <span class="value">{{ campaignSummary?.optimizationSettings?.dateRange?.start }} to {{ campaignSummary?.optimizationSettings?.dateRange?.end }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cost Estimation -->
+      <div class="summary-section">
+        <h3>Cost Estimation</h3>
+        <div class="cost-summary">
+          <div class="cost-item">
+            <span class="cost-label">GPU Hours:</span>
+            <span class="cost-value">{{ campaignSummary?.estimatedCost?.gpuHours || 0 }}</span>
+          </div>
+          <div class="cost-item total">
+            <span class="cost-label">Total Cost:</span>
+            <span class="cost-value">${{ campaignSummary?.estimatedCost?.totalCost || 0 }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Launch Notice -->
+      <div class="launch-notice">
+        <div class="notice-icon">
+          <i class="pi pi-info-circle"></i>
+        </div>
+        <div class="notice-content">
+          <h4>Ready to Launch</h4>
+          <p>Your optimization campaign is configured and ready to start. The optimization will run in the background and you'll receive updates on progress and results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

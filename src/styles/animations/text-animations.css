@@ -1,0 +1,32 @@
+/* Text Animations - Trading Strategy Optimization Platform */
+
+/* Typing Keyframes */
+@keyframes typing {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* Blink Keyframes */
+@keyframes blink {
+  0%, 50% {
+    border-color: transparent;
+  }
+
+  51%, 100% {
+    border-color: currentcolor;
+  }
+}
+
+/* Text Animation Classes */
+.animate-typing {
+  animation: typing 3s steps(40, end);
+}
+
+.animate-blink {
+  animation: blink 1s infinite;
+}

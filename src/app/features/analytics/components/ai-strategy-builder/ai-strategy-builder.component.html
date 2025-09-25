@@ -1,0 +1,40 @@
+<div class="ai-strategy-builder">
+  <div class="builder-header">
+    <div class="header-content">
+      <h1>AI Strategy Builder</h1>
+      <p class="header-subtitle">Create and optimize trading strategies using artificial intelligence</p>
+    </div>
+  </div>
+
+  <div class="builder-content">
+    <div class="content-grid">
+      <app-strategy-generation-form
+        [templates]="availableTemplates"
+        [isGenerating]="isGenerating"
+        [generationProgress]="generationProgress"
+        [generationStatus]="generationStatus"
+        (generate)="generateStrategy($event)"
+        (clear)="clearSelectedStrategy()"
+      ></app-strategy-generation-form>
+
+      <app-generated-strategies-list
+        [strategies]="generatedStrategies"
+        [selectedStrategy]="selectedStrategy"
+        (strategySelected)="selectStrategy($event)"
+      ></app-generated-strategies-list>
+    </div>
+
+    <app-strategy-details
+      [strategy]="selectedStrategy"
+      (optimize)="optimizeStrategy()"
+      (validate)="validateStrategy()"
+      (save)="saveStrategy()"
+    ></app-strategy-details>
+  </div>
+
+  <app-optimization-results-dialog
+    [visible]="showOptimizationDialog"
+    [result]="optimizationResult"
+    (visibleChange)="showOptimizationDialog = $event"
+  ></app-optimization-results-dialog>
+</div>

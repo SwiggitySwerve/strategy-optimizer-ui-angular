@@ -1,0 +1,17 @@
+.text-primary { color: var(--primary-600); }
+.text-success { color: var(--success-600); }
+.text-warning { color: var(--warning-600); }
+.text-danger { color: var(--danger-600); }
+.text-neutral { color: var(--neutral-600); }
+
+.bg-primary { background-color: var(--primary-600); }
+.bg-success { background-color: var(--success-600); }
+.bg-warning { background-color: var(--warning-600); }
+.bg-danger { background-color: var(--danger-600); }
+.bg-neutral { background-color: var(--neutral-600); }
+
+.border-primary { border-color: var(--primary-600); }
+.border-success { border-color: var(--success-600); }
+.border-warning { border-color: var(--warning-600); }
+.border-danger { border-color: var(--danger-600); }
+.border-neutral { border-color: var(--neutral-600); }

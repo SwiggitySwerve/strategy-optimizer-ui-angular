@@ -1,0 +1,46 @@
+<p-dialog
+  [(visible)]="visible"
+  (visibleChange)="handleVisibleChange($event)"
+  header="Strategy Optimization Results"
+  [modal]="true"
+  [style]="{ width: '600px' }"
+>
+  <div *ngIf="result">
+    <div class="optimization-summary">
+      <h4>Optimization Summary</h4>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="summary-label">Original Score:</span>
+          <span class="summary-value">{{ result.performance.originalScore | number: '1.2-2' }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Optimized Score:</span>
+          <span class="summary-value">{{ result.performance.optimizedScore | number: '1.2-2' }}</span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Improvement:</span>
+          <span class="summary-value positive">{{ result.performance.improvement | percent: '1.1-1' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="optimization-improvements">
+      <h4>Key Improvements</h4>
+      <div class="improvements-list">
+        <div class="improvement-item" *ngFor="let improvement of result.improvements">
+          <div class="improvement-header">
+            <span class="improvement-type">{{ improvement.type }}</span>
+            <span class="improvement-impact positive">+{{ improvement.impact | percent: '1.1-1' }}</span>
+          </div>
+          <p class="improvement-description">{{ improvement.description }}</p>
+          <div class="confidence-bar">
+            <div
+              class="confidence-fill"
+              [style.width.%]="improvement.confidence * 100"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</p-dialog>

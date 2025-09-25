@@ -1,0 +1,18 @@
+/* Animations - Trading Strategy Optimization Platform */
+/* Modular animation system with category-based organization */
+
+/* Import all animation categories */
+@import url('./animations/fade-animations.css');
+@import url('./animations/slide-animations.css');
+@import url('./animations/scale-animations.css');
+@import url('./animations/bounce-animations.css');
+@import url('./animations/rotate-animations.css');
+@import url('./animations/flip-animations.css');
+@import url('./animations/zoom-animations.css');
+@import url('./animations/pulse-animations.css');
+@import url('./animations/shake-animations.css');
+@import url('./animations/hover-animations.css');
+@import url('./animations/loading-animations.css');
+@import url('./animations/progress-animations.css');
+@import url('./animations/typing-animations.css');
+@import url('./animations/animation-utilities.css');

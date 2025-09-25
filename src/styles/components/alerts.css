@@ -1,0 +1,32 @@
+@import url('../design-system.css');
+
+.alert {
+  padding: var(--space-4);
+  border: 1px solid;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+}
+
+.alert-info {
+  background-color: var(--primary-50);
+  border-color: var(--primary-200);
+  color: var(--primary-800);
+}
+
+.alert-success {
+  background-color: var(--success-50);
+  border-color: var(--success-200);
+  color: var(--success-800);
+}
+
+.alert-warning {
+  background-color: var(--warning-50);
+  border-color: var(--warning-200);
+  color: var(--warning-800);
+}
+
+.alert-danger {
+  background-color: var(--danger-50);
+  border-color: var(--danger-200);
+  color: var(--danger-800);
+}

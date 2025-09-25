@@ -1,0 +1,52 @@
+/* Rotate Animations - Trading Strategy Optimization Platform */
+
+/* Import design system variables */
+@import url('../design-system.css');
+
+/* Rotate Animations */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotateIn {
+  from {
+    opacity: 0%;
+    transform: rotate(-200deg);
+  }
+
+  to {
+    opacity: 100%;
+    transform: rotate(0);
+  }
+}
+
+@keyframes rotateOut {
+  from {
+    opacity: 100%;
+    transform: rotate(0);
+  }
+
+  to {
+    opacity: 0%;
+    transform: rotate(200deg);
+  }
+}
+
+/* Rotate Animation Classes */
+.animate-rotate {
+  animation: rotate 2s linear infinite;
+}
+
+.animate-rotate-in {
+  animation: rotateIn var(--transition-base) ease-out;
+}
+
+.animate-rotate-out {
+  animation: rotateOut var(--transition-base) ease-in;
+}

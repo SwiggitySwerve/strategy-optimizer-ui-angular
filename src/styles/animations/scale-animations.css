@@ -1,0 +1,67 @@
+/* Scale Animations - Trading Strategy Optimization Platform */
+
+/* Import design system variables */
+@import url('../design-system.css');
+
+/* Scale In/Out Animations */
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(0);
+  }
+}
+
+/* Directional Scale Animations */
+@keyframes scaleInUp {
+  from {
+    opacity: 0%;
+    transform: scale(0.3) translateY(20px);
+  }
+
+  to {
+    opacity: 100%;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes scaleInDown {
+  from {
+    opacity: 0%;
+    transform: scale(0.3) translateY(-20px);
+  }
+
+  to {
+    opacity: 100%;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Scale Animation Classes */
+.animate-scale-in {
+  animation: scaleIn var(--transition-base) ease-out;
+}
+
+.animate-scale-out {
+  animation: scaleOut var(--transition-base) ease-in;
+}
+
+.animate-scale-in-up {
+  animation: scaleInUp var(--transition-base) ease-out;
+}
+
+.animate-scale-in-down {
+  animation: scaleInDown var(--transition-base) ease-out;
+}

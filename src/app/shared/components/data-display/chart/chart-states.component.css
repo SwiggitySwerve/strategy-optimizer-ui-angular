@@ -1,0 +1,103 @@
+.chart-loading,
+.chart-error,
+.chart-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.chart-loading {
+  background-color: var(--neutral-50);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--neutral-200);
+  border-top: 3px solid var(--primary-500);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: var(--space-4);
+}
+
+.chart-loading p {
+  margin: 0;
+  color: var(--neutral-600);
+  font-size: var(--font-size-sm);
+}
+
+.chart-error {
+  background-color: var(--danger-50);
+  border: 1px solid var(--danger-200);
+  border-radius: var(--radius-md);
+}
+
+.error-icon {
+  font-size: var(--font-size-2xl);
+  color: var(--danger-500);
+  margin-bottom: var(--space-3);
+}
+
+.error-message {
+  margin: 0 0 var(--space-4) 0;
+  color: var(--danger-700);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+}
+
+.retry-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--danger-300);
+  border-radius: var(--radius-md);
+  background-color: white;
+  color: var(--danger-600);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.retry-btn:hover {
+  background-color: var(--danger-50);
+  border-color: var(--danger-400);
+  color: var(--danger-700);
+}
+
+.retry-btn:focus {
+  outline: 2px solid var(--danger-500);
+  outline-offset: 2px;
+}
+
+.chart-empty {
+  background-color: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+}
+
+.empty-icon {
+  font-size: var(--font-size-2xl);
+  color: var(--neutral-400);
+  margin-bottom: var(--space-3);
+}
+
+.empty-message {
+  margin: 0;
+  color: var(--neutral-500);
+  font-size: var(--font-size-sm);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,63 @@
+/* Responsive Typography - Text sizing and spacing */
+
+/* Small Mobile (320px and up) */
+@media (width >= 320px) {
+  .text-xs-mobile {
+    font-size: var(--font-size-xs);
+  }
+  
+  .text-sm-mobile {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* Large Mobile (640px and up) */
+@media (min-width: var(--breakpoint-sm)) {
+  .text-base-tablet {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* Tablet (768px and up) */
+@media (min-width: var(--breakpoint-md)) {
+  .text-lg-tablet {
+    font-size: var(--font-size-lg);
+  }
+  
+  .text-xl-tablet {
+    font-size: var(--font-size-xl);
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: var(--breakpoint-lg)) {
+  .text-2xl-desktop {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .text-3xl-desktop {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+/* Large Desktop (1280px and up) */
+@media (min-width: var(--breakpoint-xl)) {
+  .text-2xl-xl {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .text-4xl-xl {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+/* Extra Large Desktop (1536px and up) */
+@media (min-width: var(--breakpoint-2xl)) {
+  .text-3xl-2xl {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .text-5xl-2xl {
+    font-size: var(--font-size-5xl);
+  }
+}

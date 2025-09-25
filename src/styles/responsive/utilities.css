@@ -1,0 +1,92 @@
+/* Responsive Utilities - Visibility, Width, and Other Utilities */
+
+/* Medium Mobile (480px and up) */
+@media (width >= 480px) {
+  .w-half-mobile {
+    width: 50%;
+  }
+  
+  .hidden-mobile {
+    display: none;
+  }
+  
+  .visible-mobile {
+    display: block;
+  }
+}
+
+/* Tablet (768px and up) */
+@media (min-width: var(--breakpoint-md)) {
+  .hidden-tablet {
+    display: none;
+  }
+  
+  .visible-tablet {
+    display: block;
+  }
+  
+  .w-third-tablet {
+    width: 33.333333%;
+  }
+  
+  .w-two-thirds-tablet {
+    width: 66.666667%;
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: var(--breakpoint-lg)) {
+  .hidden-desktop {
+    display: none;
+  }
+  
+  .visible-desktop {
+    display: block;
+  }
+  
+  .w-quarter-desktop {
+    width: 25%;
+  }
+  
+  .w-three-quarters-desktop {
+    width: 75%;
+  }
+}
+
+/* Large Desktop (1280px and up) */
+@media (min-width: var(--breakpoint-xl)) {
+  .hidden-xl {
+    display: none;
+  }
+  
+  .visible-xl {
+    display: block;
+  }
+  
+  .w-sixth-xl {
+    width: 16.666667%;
+  }
+  
+  .w-five-sixths-xl {
+    width: 83.333333%;
+  }
+}
+
+/* Extra Large Desktop (1536px and up) */
+@media (min-width: var(--breakpoint-2xl)) {
+  .hidden-2xl {
+    display: none;
+  }
+  
+  .visible-2xl {
+    display: block;
+  }
+  
+  .w-eighth-2xl {
+    width: 12.5%;
+  }
+  
+  .w-seven-eighths-2xl {
+    width: 87.5%;
+  }
+}

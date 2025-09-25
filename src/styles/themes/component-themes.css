@@ -1,0 +1,321 @@
+/* Component-Specific Theme Overrides - Trading Strategy Optimization Platform */
+
+/* Card Component Themes */
+.card-theme-trading {
+  --card-bg: var(--theme-bg-elevated);
+  --card-border: var(--theme-border-primary);
+  --card-shadow: var(--theme-shadow-primary);
+  --card-hover-shadow: var(--theme-shadow-secondary);
+}
+
+.card-theme-alert {
+  --card-bg: var(--warning-50);
+  --card-border: var(--warning-200);
+  --card-shadow: var(--theme-shadow-sm);
+}
+
+[data-theme="dark"] .card-theme-alert {
+  --card-bg: var(--warning-900);
+  --card-border: var(--warning-700);
+}
+
+.card-theme-success {
+  --card-bg: var(--success-50);
+  --card-border: var(--success-200);
+  --card-shadow: var(--theme-shadow-sm);
+}
+
+[data-theme="dark"] .card-theme-success {
+  --card-bg: var(--success-900);
+  --card-border: var(--success-700);
+}
+
+.card-theme-error {
+  --card-bg: var(--danger-50);
+  --card-border: var(--danger-200);
+  --card-shadow: var(--theme-shadow-sm);
+}
+
+[data-theme="dark"] .card-theme-error {
+  --card-bg: var(--danger-900);
+  --card-border: var(--danger-700);
+}
+
+/* Button Component Themes */
+.button-theme-primary {
+  --button-bg: var(--button-primary-bg);
+  --button-text: var(--button-primary-text);
+  --button-hover-bg: var(--button-primary-hover-bg);
+  --button-active-bg: var(--button-primary-active-bg);
+  --button-border: transparent;
+  --button-shadow: var(--theme-shadow-sm);
+}
+
+.button-theme-secondary {
+  --button-bg: var(--button-secondary-bg);
+  --button-text: var(--button-secondary-text);
+  --button-hover-bg: var(--button-secondary-hover-bg);
+  --button-border: var(--button-secondary-border);
+  --button-shadow: var(--theme-shadow-sm);
+}
+
+.button-theme-success {
+  --button-bg: var(--success-600);
+  --button-text: white;
+  --button-hover-bg: var(--success-700);
+  --button-active-bg: var(--success-800);
+  --button-border: transparent;
+}
+
+.button-theme-danger {
+  --button-bg: var(--danger-600);
+  --button-text: white;
+  --button-hover-bg: var(--danger-700);
+  --button-active-bg: var(--danger-800);
+  --button-border: transparent;
+}
+
+.button-theme-warning {
+  --button-bg: var(--warning-600);
+  --button-text: white;
+  --button-hover-bg: var(--warning-700);
+  --button-active-bg: var(--warning-800);
+  --button-border: transparent;
+}
+
+/* Input Component Themes */
+.input-theme-default {
+  --input-bg: var(--input-bg);
+  --input-border: var(--input-border);
+  --input-text: var(--input-text);
+  --input-placeholder: var(--input-placeholder);
+  --input-focus-border: var(--input-focus-border);
+  --input-focus-shadow: var(--input-focus-shadow);
+}
+
+.input-theme-success {
+  --input-border: var(--success-300);
+  --input-focus-border: var(--success-500);
+  --input-focus-shadow: 0 0 0 3px rgb(34 197 94 / 10%);
+}
+
+.input-theme-error {
+  --input-border: var(--danger-300);
+  --input-focus-border: var(--danger-500);
+  --input-focus-shadow: 0 0 0 3px rgb(239 68 68 / 10%);
+}
+
+.input-theme-warning {
+  --input-border: var(--warning-300);
+  --input-focus-border: var(--warning-500);
+  --input-focus-shadow: 0 0 0 3px rgb(245 158 11 / 10%);
+}
+
+/* Table Component Themes */
+.table-theme-default {
+  --table-header-bg: var(--table-header-bg);
+  --table-row-bg: var(--table-row-bg);
+  --table-row-hover-bg: var(--table-row-hover-bg);
+  --table-row-selected-bg: var(--table-row-selected-bg);
+  --table-border: var(--table-border);
+}
+
+.table-theme-striped {
+  --table-row-alt-bg: var(--theme-bg-secondary);
+}
+
+.table-theme-compact {
+  --table-cell-padding: var(--space-2) var(--space-3);
+}
+
+.table-theme-relaxed {
+  --table-cell-padding: var(--space-4) var(--space-6);
+}
+
+/* Chart Component Themes */
+.chart-theme-trading {
+  --chart-bg: var(--theme-bg-elevated);
+  --chart-border: var(--theme-border-primary);
+  --chart-grid: var(--chart-grid);
+  --chart-text: var(--chart-text);
+  --chart-axis: var(--chart-axis);
+}
+
+.chart-theme-dark {
+  --chart-bg: var(--neutral-900);
+  --chart-border: var(--neutral-700);
+  --chart-grid: var(--neutral-700);
+  --chart-text: var(--neutral-300);
+  --chart-axis: var(--neutral-600);
+}
+
+/* Modal Component Themes */
+.modal-theme-default {
+  --modal-bg: var(--modal-bg);
+  --modal-overlay: var(--modal-overlay);
+  --modal-shadow: var(--modal-shadow);
+  --modal-border: var(--theme-border-primary);
+}
+
+.modal-theme-alert {
+  --modal-bg: var(--warning-50);
+  --modal-border: var(--warning-200);
+}
+
+[data-theme="dark"] .modal-theme-alert {
+  --modal-bg: var(--warning-900);
+  --modal-border: var(--warning-700);
+}
+
+/* Tooltip Component Themes */
+.tooltip-theme-default {
+  --tooltip-bg: var(--tooltip-bg);
+  --tooltip-text: var(--tooltip-text);
+  --tooltip-shadow: var(--tooltip-shadow);
+  --tooltip-border: var(--theme-border-primary);
+}
+
+.tooltip-theme-info {
+  --tooltip-bg: var(--primary-600);
+  --tooltip-text: white;
+}
+
+.tooltip-theme-success {
+  --tooltip-bg: var(--success-600);
+  --tooltip-text: white;
+}
+
+.tooltip-theme-warning {
+  --tooltip-bg: var(--warning-600);
+  --tooltip-text: white;
+}
+
+.tooltip-theme-error {
+  --tooltip-bg: var(--danger-600);
+  --tooltip-text: white;
+}
+
+/* Dropdown Component Themes */
+.dropdown-theme-default {
+  --dropdown-bg: var(--dropdown-bg);
+  --dropdown-border: var(--dropdown-border);
+  --dropdown-shadow: var(--dropdown-shadow);
+  --dropdown-item-hover-bg: var(--dropdown-item-hover-bg);
+}
+
+.dropdown-theme-elevated {
+  --dropdown-shadow: var(--theme-shadow-elevated);
+  --dropdown-border: var(--theme-border-primary);
+}
+
+/* Notification Component Themes */
+.notification-theme-info {
+  --notification-bg: var(--primary-50);
+  --notification-text: var(--primary-800);
+  --notification-border: var(--primary-200);
+  --notification-icon: var(--primary-600);
+}
+
+[data-theme="dark"] .notification-theme-info {
+  --notification-bg: var(--primary-900);
+  --notification-text: var(--primary-200);
+  --notification-border: var(--primary-700);
+  --notification-icon: var(--primary-400);
+}
+
+.notification-theme-success {
+  --notification-bg: var(--success-50);
+  --notification-text: var(--success-800);
+  --notification-border: var(--success-200);
+  --notification-icon: var(--success-600);
+}
+
+[data-theme="dark"] .notification-theme-success {
+  --notification-bg: var(--success-900);
+  --notification-text: var(--success-200);
+  --notification-border: var(--success-700);
+  --notification-icon: var(--success-400);
+}
+
+.notification-theme-warning {
+  --notification-bg: var(--warning-50);
+  --notification-text: var(--warning-800);
+  --notification-border: var(--warning-200);
+  --notification-icon: var(--warning-600);
+}
+
+[data-theme="dark"] .notification-theme-warning {
+  --notification-bg: var(--warning-900);
+  --notification-text: var(--warning-200);
+  --notification-border: var(--warning-700);
+  --notification-icon: var(--warning-400);
+}
+
+.notification-theme-error {
+  --notification-bg: var(--danger-50);
+  --notification-text: var(--danger-800);
+  --notification-border: var(--danger-200);
+  --notification-icon: var(--danger-600);
+}
+
+[data-theme="dark"] .notification-theme-error {
+  --notification-bg: var(--danger-900);
+  --notification-text: var(--danger-200);
+  --notification-border: var(--danger-700);
+  --notification-icon: var(--danger-400);
+}
+
+/* Trading Specific Component Themes */
+.trading-card-profit {
+  --card-bg: var(--profit-bg);
+  --card-border: var(--profit-border);
+  --card-text: var(--profit-text);
+}
+
+.trading-card-loss {
+  --card-bg: var(--loss-bg);
+  --card-border: var(--loss-border);
+  --card-text: var(--loss-text);
+}
+
+.trading-card-neutral {
+  --card-bg: var(--neutral-pnl-bg);
+  --card-border: var(--neutral-pnl-border);
+  --card-text: var(--neutral-pnl-text);
+}
+
+/* Responsive Theme Adjustments */
+@media (width <= 768px) {
+  .card-theme-mobile {
+    --card-padding: var(--space-3);
+    --card-border-radius: var(--radius-sm);
+  }
+  
+  .button-theme-mobile {
+    --button-padding: var(--space-2) var(--space-4);
+    --button-font-size: var(--font-size-sm);
+  }
+  
+  .table-theme-mobile {
+    --table-cell-padding: var(--space-2);
+    --table-font-size: var(--font-size-sm);
+  }
+}
+
+/* High Contrast Mode Adjustments */
+@media (prefers-contrast: high) {
+  .card-theme-high-contrast {
+    --card-border: 2px solid currentcolor;
+    --card-shadow: none;
+  }
+  
+  .button-theme-high-contrast {
+    --button-border: 2px solid currentcolor;
+    --button-shadow: none;
+  }
+  
+  .input-theme-high-contrast {
+    --input-border: 2px solid currentcolor;
+    --input-focus-shadow: none;
+  }
+}

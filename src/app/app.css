@@ -1,0 +1,88 @@
+/* Global viewport and scrolling fixes */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+  border: none;
+  outline: none;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f8fafc;
+}
+
+app-root {
+  display: block;
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: #f8fafc;
+}
+
+/* App shell: full-viewport, no global scroll; content area flexes under sticky header */
+.app-shell {
+	display: flex;
+	flex-direction: column;
+	height: 100vh;
+	max-height: 100vh;
+	overflow: hidden;
+	background: #f8fafc;
+	margin: 0;
+	padding: 0;
+	border: none;
+	outline: none;
+}
+
+.app-content {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+/* Dark mode support */
+[data-theme="dark"] body,
+[data-theme="dark"] app-root,
+[data-theme="dark"] .app-shell {
+  background: #1e293b;
+}
+
+/* Remove any potential focus outlines */
+*:focus {
+  outline: none;
+}
+
+/* Override any potential PrimeNG or browser default styles */
+.p-component,
+.p-component * {
+  box-sizing: border-box;
+}
+
+/* Ensure no white borders or outlines from any source */
+html, body, app-root, .app-shell, .app-content {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Remove any potential white space around the app */
+body {
+  position: relative;
+}
+
+app-root {
+  position: relative;
+  display: block;
+}
+

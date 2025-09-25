@@ -1,0 +1,183 @@
+<div class="review-launch-step">
+  <div class="step-header">
+    <h3 class="step-title">
+      <i class="pi pi-rocket step-icon"></i>
+      Review & Launch
+    </h3>
+    <p class="step-description">
+      Review your campaign configuration and launch the optimization.
+    </p>
+  </div>
+
+  <div class="step-content">
+    <div class="review-sections">
+      <!-- Campaign Overview -->
+      <div class="review-section">
+        <h4 class="section-title">
+          <i class="pi pi-info-circle"></i>
+          Campaign Overview
+        </h4>
+        <div class="overview-grid">
+          <div class="overview-item">
+            <span class="overview-label">Campaign Name</span>
+            <span class="overview-value">{{ campaignConfig.name }}</span>
+          </div>
+          <div class="overview-item">
+            <span class="overview-label">Description</span>
+            <span class="overview-value">{{ campaignConfig.description || 'No description' }}</span>
+          </div>
+          <div class="overview-item">
+            <span class="overview-label">Trading Symbol</span>
+            <span class="overview-value">{{ campaignConfig.symbol }}</span>
+          </div>
+          <div class="overview-item">
+            <span class="overview-label">Timeframe</span>
+            <span class="overview-value">{{ campaignConfig.timeframe }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Strategy Information -->
+      <div class="review-section">
+        <h4 class="section-title">
+          <i class="pi pi-sitemap"></i>
+          Strategy Information
+        </h4>
+        <div class="strategy-info">
+          <div class="strategy-name">{{ selectedStrategy?.name || 'Strategy' }}</div>
+          <div class="strategy-description">{{ selectedStrategy?.description || 'No description available' }}</div>
+        </div>
+      </div>
+
+      <!-- Optimization Parameters -->
+      <div class="review-section">
+        <h4 class="section-title">
+          <i class="pi pi-search"></i>
+          Optimization Parameters
+        </h4>
+        <div class="parameters-summary">
+          <div class="summary-stats">
+            <div class="stat-item">
+              <div class="stat-value">{{ selectedParameters.length }}</div>
+              <div class="stat-label">Parameters Selected</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ estimatedTrials }}</div>
+              <div class="stat-label">Estimated Trials</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value">{{ estimatedDuration }}</div>
+              <div class="stat-label">Est. Duration</div>
+            </div>
+          </div>
+          
+          <div class="parameters-list">
+            <div class="parameter-item" *ngFor="let param of selectedParameters; trackBy: trackByParameter">
+              <div class="parameter-name">{{ param.parameterName }}</div>
+              <div class="parameter-range">{{ param.suggestedRange[0] }} - {{ param.suggestedRange[1] }}</div>
+              <div class="parameter-importance" [class]="'importance-' + param.importance">
+                {{ param.importance | titlecase }}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optimization Settings -->
+      <div class="review-section">
+        <h4 class="section-title">
+          <i class="pi pi-cog"></i>
+          Optimization Settings
+        </h4>
+        <div class="settings-grid">
+          <div class="setting-item">
+            <span class="setting-label">Objective</span>
+            <span class="setting-value">{{ optimizationObjective?.name || 'Not selected' }}</span>
+          </div>
+          <div class="setting-item">
+            <span class="setting-label">Max Trials</span>
+            <span class="setting-value">{{ maxTrials }}</span>
+          </div>
+          <div class="setting-item">
+            <span class="setting-label">Date Range</span>
+            <span class="setting-value">{{ startDate }} to {{ endDate }}</span>
+          </div>
+          <div class="setting-item">
+            <span class="setting-label">Risk Level</span>
+            <span class="setting-value risk-level" [class]="'risk-' + riskLevel">{{ riskLevel | titlecase }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cost & Timeline -->
+      <div class="review-section">
+        <h4 class="section-title">
+          <i class="pi pi-dollar"></i>
+          Cost & Timeline
+        </h4>
+        <div class="cost-timeline">
+          <div class="cost-estimate">
+            <div class="cost-amount">${{ estimatedCost.totalCost.toFixed(2) }}</div>
+            <div class="cost-breakdown">
+              <div class="cost-item">
+                <span>GPU Hours:</span>
+                <span>{{ estimatedCost.gpuHours }} hours</span>
+              </div>
+              <div class="cost-item">
+                <span>Rate:</span>
+                <span>$2.50/hour</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-estimate">
+            <div class="timeline-duration">{{ estimatedDuration }}</div>
+            <div class="timeline-note">Estimated completion time</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Launch Notice -->
+      <div class="launch-notice">
+        <div class="notice-icon">
+          <i class="pi pi-info-circle"></i>
+        </div>
+        <div class="notice-content">
+          <h4>Ready to Launch</h4>
+          <p>
+            Your optimization campaign is configured and ready to start. The optimization will run in the background 
+            and you'll receive updates on progress and results. You can monitor the campaign from your dashboard.
+          </p>
+          <ul class="notice-features">
+            <li>Real-time progress tracking</li>
+            <li>Email notifications for milestones</li>
+            <li>Detailed results analysis</li>
+            <li>Parameter sensitivity insights</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Launch Actions -->
+    <div class="launch-actions">
+      <button 
+        type="button" 
+        class="btn btn-secondary"
+        (click)="onEditCampaign()"
+      >
+        <i class="pi pi-pencil"></i>
+        Edit Campaign
+      </button>
+      
+      <button 
+        type="button" 
+        class="btn btn-success"
+        (click)="onLaunchCampaign()"
+        [disabled]="isLaunching"
+      >
+        <i class="pi pi-rocket" *ngIf="!isLaunching"></i>
+        <i class="pi pi-spinner pi-spin" *ngIf="isLaunching"></i>
+        {{ isLaunching ? 'Launching...' : 'Launch Campaign' }}
+      </button>
+    </div>
+  </div>
+</div>

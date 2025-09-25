@@ -1,0 +1,115 @@
+.column-filters {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--neutral-200);
+  background-color: var(--neutral-25);
+}
+
+/* Filter patterns now use component utilities */
+.filter-row {
+  /* Uses .filter-row utility class */
+}
+
+.filter-item {
+  /* Uses .filter-item utility class */
+}
+
+.filter-label {
+  /* Uses .filter-label utility class */
+}
+
+.filter-controls {
+  /* Uses .filter-controls utility class */
+}
+
+.filter-operator {
+  padding: var(--space-2);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  background-color: white;
+  color: var(--neutral-700);
+  cursor: pointer;
+  min-width: 100px;
+  transition: all var(--transition-base);
+}
+
+.filter-operator:focus {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+  border-color: var(--primary-500);
+}
+
+.filter-input {
+  flex: 1;
+  padding: var(--space-2);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  background-color: white;
+  color: var(--neutral-700);
+  transition: all var(--transition-base);
+}
+
+.filter-input:focus {
+  outline: 2px solid var(--primary-500);
+  outline-offset: 2px;
+  border-color: var(--primary-500);
+}
+
+.clear-filter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-sm);
+  background-color: white;
+  color: var(--neutral-500);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.clear-filter:hover {
+  background-color: var(--neutral-50);
+  border-color: var(--neutral-400);
+  color: var(--neutral-600);
+}
+
+.filter-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.clear-all-filters {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--radius-md);
+  background-color: white;
+  color: var(--neutral-600);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.clear-all-filters:hover {
+  background-color: var(--neutral-50);
+  border-color: var(--neutral-400);
+  color: var(--neutral-700);
+}
+
+/* Responsive adjustments */
+@media (width <= 768px) {
+  .filter-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .filter-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-operator {
+    min-width: auto;
+  }
+}

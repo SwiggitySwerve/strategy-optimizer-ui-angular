@@ -1,0 +1,58 @@
+<div class="strategies-panel">
+  <p-card class="strategies-card">
+    <ng-template pTemplate="header">
+      <div class="card-header">
+        <h3>Generated Strategies</h3>
+        <span class="strategy-count">{{ strategies.length }}</span>
+      </div>
+    </ng-template>
+
+    <div class="strategies-list" *ngIf="strategies.length > 0; else noStrategies">
+      <div
+        class="strategy-item"
+        *ngFor="let strategy of strategies; trackBy: trackByStrategyId"
+        (click)="onSelect(strategy)"
+        (keydown)="onStrategyKeyDown($event, strategy)"
+        [class.selected]="selectedStrategy?.id === strategy.id"
+        tabindex="0"
+        role="button"
+        [attr.aria-selected]="selectedStrategy?.id === strategy.id"
+      >
+        <div class="strategy-header">
+          <h4>{{ strategy.name }}</h4>
+          <div class="strategy-badges">
+            <span class="badge" [class]="'badge-' + strategy.generationMethod">
+              {{ strategy.generationMethod.toUpperCase() }}
+            </span>
+            <span class="badge confidence">
+              {{ (strategy.confidence * 100) | number: '1.0-0' }}% Confidence
+            </span>
+          </div>
+        </div>
+
+        <div class="strategy-metrics">
+          <div class="metric">
+            <span class="label">Expected Return:</span>
+            <span class="value">{{ strategy.expectedPerformance.return | percent: '1.1-1' }}</span>
+          </div>
+          <div class="metric">
+            <span class="label">Risk:</span>
+            <span class="value">{{ strategy.expectedPerformance.risk | percent: '1.1-1' }}</span>
+          </div>
+          <div class="metric">
+            <span class="label">Sharpe Ratio:</span>
+            <span class="value">{{ strategy.expectedPerformance.sharpeRatio | number: '1.2-2' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noStrategies>
+      <div class="empty-state">
+        <i class="pi pi-brain empty-icon"></i>
+        <h4>No Strategies Generated</h4>
+        <p>Use the form to generate your first AI-powered strategy</p>
+      </div>
+    </ng-template>
+  </p-card>
+</div>

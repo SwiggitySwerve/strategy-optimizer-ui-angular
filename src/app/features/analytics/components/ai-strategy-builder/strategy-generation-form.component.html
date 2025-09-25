@@ -1,0 +1,113 @@
+<div class="generation-panel">
+  <p-card class="generation-card">
+    <ng-template pTemplate="header">
+      <div class="card-header">
+        <h3>Strategy Generation</h3>
+        <i class="pi pi-sparkles header-icon"></i>
+      </div>
+    </ng-template>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="method">Generation Method</label>
+          <p-dropdown
+            id="method"
+            formControlName="method"
+            [options]="generationMethods"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select method"
+          ></p-dropdown>
+        </div>
+
+        <div class="form-field" *ngIf="shouldShowTemplateSelect">
+          <label for="templateId">Strategy Template</label>
+          <p-dropdown
+            id="templateId"
+            formControlName="templateId"
+            [options]="templates"
+            optionLabel="name"
+            optionValue="id"
+            placeholder="Select template"
+          ></p-dropdown>
+        </div>
+
+        <div class="form-field">
+          <label for="complexity">Complexity Level</label>
+          <p-dropdown
+            id="complexity"
+            formControlName="complexity"
+            [options]="complexityOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select complexity"
+          ></p-dropdown>
+        </div>
+
+        <div class="form-field">
+          <label for="riskLevel">Risk Level</label>
+          <p-dropdown
+            id="riskLevel"
+            formControlName="riskLevel"
+            [options]="riskLevelOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select risk level"
+          ></p-dropdown>
+        </div>
+
+        <div class="form-field">
+          <label for="volatility">Market Volatility</label>
+          <p-dropdown
+            id="volatility"
+            formControlName="volatility"
+            [options]="volatilityOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select volatility"
+          ></p-dropdown>
+        </div>
+
+        <div class="form-field">
+          <label for="trend">Market Trend</label>
+          <p-dropdown
+            id="trend"
+            formControlName="trend"
+            [options]="trendOptions"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select trend"
+          ></p-dropdown>
+        </div>
+      </div>
+
+      <div class="generation-progress" *ngIf="isGenerating">
+        <p-progressBar
+          [value]="generationProgress"
+          [showValue]="false"
+          [style]="{ height: '8px' }"
+        ></p-progressBar>
+        <p class="progress-text">{{ generationStatus }}</p>
+      </div>
+
+      <div class="action-buttons">
+        <p-button
+          type="submit"
+          label="Generate Strategy"
+          icon="pi pi-sparkles"
+          [loading]="isGenerating"
+          [disabled]="form.invalid || isGenerating"
+        ></p-button>
+
+        <p-button
+          type="button"
+          label="Clear Form"
+          icon="pi pi-refresh"
+          severity="secondary"
+          (onClick)="onClear()"
+        ></p-button>
+      </div>
+    </form>
+  </p-card>
+</div>

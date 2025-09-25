@@ -1,0 +1,211 @@
+/* Base Theme - Trading Strategy Optimization Platform */
+
+/* Default theme variables (light theme) */
+:root {
+  /* Color scheme */
+  --theme-bg-primary: var(--neutral-50);
+  --theme-bg-secondary: var(--neutral-100);
+  --theme-bg-tertiary: var(--neutral-200);
+  --theme-bg-elevated: white;
+  --theme-bg-overlay: rgb(255 255 255 / 80%);
+  --theme-text-primary: var(--neutral-900);
+  --theme-text-secondary: var(--neutral-700);
+  --theme-text-tertiary: var(--neutral-500);
+  --theme-text-inverse: white;
+  --theme-text-muted: var(--neutral-400);
+  --theme-border-primary: var(--neutral-200);
+  --theme-border-secondary: var(--neutral-300);
+  --theme-border-focus: var(--primary-500);
+  --theme-shadow-primary: var(--shadow-sm);
+  --theme-shadow-secondary: var(--shadow-md);
+  --theme-shadow-elevated: var(--shadow-lg);
+  --theme-shadow-overlay: var(--shadow-2xl);
+  
+  /* Component theme overrides */
+  --card-bg: white;
+  --card-border: var(--neutral-200);
+  --card-shadow: var(--shadow-sm);
+  --card-hover-shadow: var(--shadow-md);
+  --button-primary-bg: var(--primary-600);
+  --button-primary-text: white;
+  --button-primary-hover-bg: var(--primary-700);
+  --button-primary-active-bg: var(--primary-800);
+  --button-secondary-bg: var(--neutral-100);
+  --button-secondary-text: var(--neutral-700);
+  --button-secondary-hover-bg: var(--neutral-200);
+  --button-secondary-border: var(--neutral-300);
+  --input-bg: white;
+  --input-border: var(--neutral-300);
+  --input-text: var(--neutral-900);
+  --input-placeholder: var(--neutral-400);
+  --input-focus-border: var(--primary-500);
+  --input-focus-shadow: 0 0 0 3px rgb(59 130 246 / 10%);
+  --table-header-bg: var(--neutral-50);
+  --table-row-bg: white;
+  --table-row-hover-bg: var(--neutral-50);
+  --table-row-selected-bg: var(--primary-50);
+  --table-border: var(--neutral-200);
+  --modal-bg: white;
+  --modal-overlay: rgb(0 0 0 / 50%);
+  --modal-shadow: var(--shadow-2xl);
+  --tooltip-bg: var(--neutral-900);
+  --tooltip-text: white;
+  --tooltip-shadow: var(--shadow-lg);
+  --dropdown-bg: white;
+  --dropdown-border: var(--neutral-200);
+  --dropdown-shadow: var(--shadow-lg);
+  --dropdown-item-hover-bg: var(--neutral-50);
+  --chart-grid: var(--neutral-200);
+  --chart-text: var(--neutral-600);
+  --chart-axis: var(--neutral-300);
+  
+  /* Trading specific theme variables */
+  --profit-bg: var(--success-50);
+  --profit-text: var(--success-700);
+  --profit-border: var(--success-200);
+  --loss-bg: var(--danger-50);
+  --loss-text: var(--danger-700);
+  --loss-border: var(--danger-200);
+  --neutral-pnl-bg: var(--neutral-50);
+  --neutral-pnl-text: var(--neutral-600);
+  --neutral-pnl-border: var(--neutral-200);
+
+  /* Canvas theme tokens (light) */
+  --canvas-bg: var(--theme-bg-primary);
+  --canvas-grid-stroke: var(--theme-border-secondary);
+  --canvas-connection: #10b981;
+  --canvas-connection-selected: #3b82f6;
+  --canvas-handle-fill: #10b981;
+  --canvas-handle-stroke: #065f46;
+  --canvas-handle-hover-fill: #059669;
+  --canvas-node-label: var(--theme-text-secondary);
+  --canvas-node-description: var(--theme-text-tertiary);
+  --canvas-node-data-bg: #1d4ed8;
+  --canvas-node-indicator-bg: #92400e;
+  --canvas-node-condition-bg: #9d174d;
+  --canvas-node-action-bg: #065f46;
+  --canvas-node-utility-bg: #374151;
+  --canvas-node-subgraph-bg: #4338ca;
+  --canvas-node-data-icon: #93c5fd;
+  --canvas-node-indicator-icon: #f59e0b;
+  --canvas-node-condition-icon: #f472b6;
+  --canvas-node-action-icon: #34d399;
+  --canvas-node-utility-icon: #9ca3af;
+  --canvas-node-subgraph-icon: #a78bfa;
+}
+
+/* Dark theme support (enhanced implementation) */
+[data-theme="dark"] {
+  --theme-bg-primary: var(--neutral-900);
+  --theme-bg-secondary: var(--neutral-800);
+  --theme-bg-tertiary: var(--neutral-700);
+  --theme-bg-elevated: var(--neutral-800);
+  --theme-bg-overlay: rgb(0 0 0 / 80%);
+  --theme-text-primary: var(--neutral-100);
+  --theme-text-secondary: var(--neutral-300);
+  --theme-text-tertiary: var(--neutral-500);
+  --theme-text-inverse: var(--neutral-900);
+  --theme-text-muted: var(--neutral-500);
+  --theme-border-primary: var(--neutral-700);
+  --theme-border-secondary: var(--neutral-600);
+  --theme-border-focus: var(--primary-400);
+  --theme-shadow-primary: var(--shadow-lg);
+  --theme-shadow-secondary: var(--shadow-xl);
+  --theme-shadow-elevated: var(--shadow-2xl);
+  --theme-shadow-overlay: 0 25px 50px -12px rgb(0 0 0 / 80%);
+  
+  /* Component dark theme overrides */
+  --card-bg: var(--neutral-800);
+  --card-border: var(--neutral-700);
+  --card-shadow: var(--shadow-lg);
+  --card-hover-shadow: var(--shadow-xl);
+  --button-primary-bg: var(--primary-500);
+  --button-primary-text: var(--neutral-900);
+  --button-primary-hover-bg: var(--primary-600);
+  --button-primary-active-bg: var(--primary-700);
+  --button-secondary-bg: var(--neutral-700);
+  --button-secondary-text: var(--neutral-200);
+  --button-secondary-hover-bg: var(--neutral-600);
+  --button-secondary-border: var(--neutral-600);
+  --input-bg: var(--neutral-800);
+  --input-border: var(--neutral-600);
+  --input-text: var(--neutral-100);
+  --input-placeholder: var(--neutral-500);
+  --input-focus-border: var(--primary-400);
+  --input-focus-shadow: 0 0 0 3px rgb(96 165 250 / 20%);
+  --table-header-bg: var(--neutral-800);
+  --table-row-bg: var(--neutral-900);
+  --table-row-hover-bg: var(--neutral-800);
+  --table-row-selected-bg: var(--primary-900);
+  --table-border: var(--neutral-700);
+  --modal-bg: var(--neutral-800);
+  --modal-overlay: rgb(0 0 0 / 70%);
+  --modal-shadow: var(--shadow-2xl);
+  --tooltip-bg: var(--neutral-100);
+  --tooltip-text: var(--neutral-900);
+  --tooltip-shadow: var(--shadow-xl);
+  --dropdown-bg: var(--neutral-800);
+  --dropdown-border: var(--neutral-700);
+  --dropdown-shadow: var(--shadow-xl);
+  --dropdown-item-hover-bg: var(--neutral-700);
+  --chart-grid: var(--neutral-700);
+  --chart-text: var(--neutral-400);
+  --chart-axis: var(--neutral-600);
+  
+  /* Trading specific dark theme variables */
+  --profit-bg: var(--success-900);
+  --profit-text: var(--success-300);
+  --profit-border: var(--success-700);
+  --loss-bg: var(--danger-900);
+  --loss-text: var(--danger-300);
+  --loss-border: var(--danger-700);
+  --neutral-pnl-bg: var(--neutral-800);
+  --neutral-pnl-text: var(--neutral-400);
+  --neutral-pnl-border: var(--neutral-700);
+
+  /* Canvas theme tokens (dark) */
+  --canvas-bg: var(--theme-bg-primary);
+  --canvas-grid-stroke: var(--theme-border-primary);
+  --canvas-connection: #34d399;
+  --canvas-connection-selected: #60a5fa;
+  --canvas-handle-fill: #059669;
+  --canvas-handle-stroke: #064e3b;
+  --canvas-handle-hover-fill: #10b981;
+  --canvas-node-label: var(--theme-text-secondary);
+  --canvas-node-description: var(--theme-text-tertiary);
+  --canvas-node-data-bg: #1e3a8a;
+  --canvas-node-indicator-bg: #7c2d12;
+  --canvas-node-condition-bg: #831843;
+  --canvas-node-action-bg: #064e3b;
+  --canvas-node-utility-bg: #1f2937;
+  --canvas-node-subgraph-bg: #312e81;
+  --canvas-node-data-icon: #93c5fd;
+  --canvas-node-indicator-icon: #fbbf24;
+  --canvas-node-condition-icon: #f472b6;
+  --canvas-node-action-icon: #34d399;
+  --canvas-node-utility-icon: #9ca3af;
+  --canvas-node-subgraph-icon: #a78bfa;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --theme-border-focus: #000;
+    --theme-border-primary: #000;
+    --theme-border-secondary: #000;
+  }
+  
+  [data-theme="dark"] {
+    --theme-border-focus: #fff;
+    --theme-border-primary: #fff;
+    --theme-border-secondary: #fff;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

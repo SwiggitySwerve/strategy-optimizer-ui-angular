@@ -1,0 +1,28 @@
+/* Dark Mode Styles */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #111827;
+  color: #f9fafb;
+}
+
+.dark .main-navigation {
+  background: #1f2937;
+  border-bottom-color: #374151;
+}
+
+.dark .nav-item {
+  color: #9ca3af;
+}
+
+.dark .nav-item:hover {
+  color: #60a5fa;
+  background: #374151;
+}
+
+.dark .nav-item-active {
+  color: #60a5fa;
+  background: #1e3a8a;
+}

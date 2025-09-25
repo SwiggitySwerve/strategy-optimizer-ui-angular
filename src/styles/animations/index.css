@@ -1,0 +1,13 @@
+/* Animation Index - Trading Strategy Optimization Platform */
+
+/* Import all animation modules */
+@import url('./fade-animations.css');
+@import url('./slide-animations.css');
+@import url('./scale-animations.css');
+@import url('./bounce-animations.css');
+@import url('./rotate-animations.css');
+@import url('./zoom-animations.css');
+@import url('./interactive-animations.css');
+@import url('./loading-animations.css');
+@import url('./text-animations.css');
+@import url('./animation-utilities.css');

@@ -1,0 +1,92 @@
+/* Responsive Features - Orientation, Touch, Hover, and Accessibility */
+
+/* Landscape Orientation */
+@media (orientation: landscape) and (height <= 500px) {
+  .landscape-compact {
+    padding: var(--space-2);
+    margin: var(--space-2);
+  }
+  
+  .landscape-hidden {
+    display: none;
+  }
+  
+  .landscape-visible {
+    display: block;
+  }
+}
+
+/* Portrait Orientation */
+@media (orientation: portrait) and (width <= 500px) {
+  .portrait-compact {
+    padding: var(--space-2);
+    margin: var(--space-2);
+  }
+  
+  .portrait-hidden {
+    display: none;
+  }
+  
+  .portrait-visible {
+    display: block;
+  }
+}
+
+/* Touch Device Support */
+@media (hover: none) and (pointer: coarse) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .touch-spacing {
+    margin: var(--space-3);
+    padding: var(--space-3);
+  }
+  
+  .touch-hidden {
+    display: none;
+  }
+  
+  .touch-visible {
+    display: block;
+  }
+}
+
+/* Hover Device Support */
+@media (hover: hover) and (pointer: fine) {
+  .hover-only {
+    display: block;
+  }
+  
+  .hover-hidden {
+    display: none;
+  }
+}
+
+/* Focus Visible Support */
+@media (prefers-reduced-motion: no-preference) {
+  .focus-visible:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Container Query Support (Future) */
+@container (min-width: 400px) {
+  .container-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container (min-width: 600px) {
+  .container-responsive {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@container (min-width: 800px) {
+  .container-responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

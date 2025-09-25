@@ -1,0 +1,530 @@
+/* Responsive Design - Mobile-first responsive styles for Trading Strategy Optimization Platform */
+
+/* Import design system variables */
+@import url('./design-system.css');
+
+/* Base Mobile Styles (default) */
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+}
+
+.flex-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Small Mobile (320px and up) */
+@media (width >= 320px) {
+  .container {
+    max-width: 100%;
+  }
+  
+  .text-xs-mobile {
+    font-size: var(--font-size-xs);
+  }
+  
+  .text-sm-mobile {
+    font-size: var(--font-size-sm);
+  }
+  
+  .p-mobile {
+    padding: var(--space-2);
+  }
+  
+  .m-mobile {
+    margin: var(--space-2);
+  }
+}
+
+/* Medium Mobile (480px and up) */
+@media (width >= 480px) {
+  .container {
+    max-width: 100%;
+    padding: 0 var(--space-6);
+  }
+  
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .flex-container {
+    flex-flow: row wrap;
+  }
+  
+  .w-half-mobile {
+    width: 50%;
+  }
+  
+  .hidden-mobile {
+    display: none;
+  }
+  
+  .visible-mobile {
+    display: block;
+  }
+}
+
+/* Large Mobile (640px and up) */
+@media (min-width: var(--breakpoint-sm)) {
+  .container {
+    max-width: 640px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+  
+  .flex-container {
+    gap: var(--space-6);
+  }
+  
+  .text-base-tablet {
+    font-size: var(--font-size-base);
+  }
+  
+  .p-tablet {
+    padding: var(--space-4);
+  }
+  
+  .m-tablet {
+    margin: var(--space-4);
+  }
+  
+  /* Tablet-specific grid layouts */
+  .grid-cols-2-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid-cols-3-tablet {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .col-span-2-tablet {
+    grid-column: span 2;
+  }
+}
+
+/* Tablet (768px and up) */
+@media (min-width: var(--breakpoint-md)) {
+  .container {
+    max-width: 768px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
+  }
+  
+  .flex-container {
+    gap: var(--space-8);
+  }
+  
+  .hidden-tablet {
+    display: none;
+  }
+  
+  .visible-tablet {
+    display: block;
+  }
+  
+  /* Tablet-specific utilities */
+  .text-lg-tablet {
+    font-size: var(--font-size-lg);
+  }
+  
+  .p-tablet-lg {
+    padding: var(--space-6);
+  }
+  
+  .m-tablet-lg {
+    margin: var(--space-6);
+  }
+  
+  /* Tablet grid layouts */
+  .grid-cols-4-tablet {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .col-span-3-tablet {
+    grid-column: span 3;
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: var(--breakpoint-lg)) {
+  .container {
+    max-width: 1024px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-10);
+  }
+  
+  .flex-container {
+    gap: var(--space-10);
+  }
+  
+  .hidden-desktop {
+    display: none;
+  }
+  
+  .visible-desktop {
+    display: block;
+  }
+  
+  /* Desktop-specific utilities */
+  .text-xl-desktop {
+    font-size: var(--font-size-xl);
+  }
+  
+  .p-desktop {
+    padding: var(--space-8);
+  }
+  
+  .m-desktop {
+    margin: var(--space-8);
+  }
+  
+  /* Desktop grid layouts */
+  .grid-cols-5-desktop {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  
+  .grid-cols-6-desktop {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  .col-span-4-desktop {
+    grid-column: span 4;
+  }
+  
+  .col-span-5-desktop {
+    grid-column: span 5;
+  }
+}
+
+/* Large Desktop (1280px and up) */
+@media (min-width: var(--breakpoint-xl)) {
+  .container {
+    max-width: 1280px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--space-12);
+  }
+  
+  .flex-container {
+    gap: var(--space-12);
+  }
+  
+  /* Large desktop utilities */
+  .text-2xl-xl {
+    font-size: var(--font-size-2xl);
+  }
+  
+  .p-xl {
+    padding: var(--space-10);
+  }
+  
+  .m-xl {
+    margin: var(--space-10);
+  }
+  
+  /* Large desktop grid layouts */
+  .grid-cols-8-xl {
+    grid-template-columns: repeat(8, 1fr);
+  }
+  
+  .grid-cols-12-xl {
+    grid-template-columns: repeat(12, 1fr);
+  }
+  
+  .col-span-6-xl {
+    grid-column: span 6;
+  }
+  
+  .col-span-8-xl {
+    grid-column: span 8;
+  }
+}
+
+/* Extra Large Desktop (1536px and up) */
+@media (min-width: var(--breakpoint-2xl)) {
+  .container {
+    max-width: 1536px;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--space-16);
+  }
+  
+  .flex-container {
+    gap: var(--space-16);
+  }
+  
+  /* Extra large desktop utilities */
+  .text-3xl-2xl {
+    font-size: var(--font-size-3xl);
+  }
+  
+  .p-2xl {
+    padding: var(--space-12);
+  }
+  
+  .m-2xl {
+    margin: var(--space-12);
+  }
+  
+  /* Extra large desktop grid layouts */
+  .grid-cols-10-2xl {
+    grid-template-columns: repeat(10, 1fr);
+  }
+  
+  .col-span-10-2xl {
+    grid-column: span 10;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+  
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  
+  .flex-container {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  
+  /* Print typography */
+  body {
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  
+  /* Page breaks */
+  .page-break {
+    page-break-before: always;
+  }
+  
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+}
+
+/* High DPI Displays */
+@media (resolution >= 192dpi) {
+  .retina-image {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Override colors for dark mode */
+    --neutral-50: #0f172a;
+    --neutral-100: #1e293b;
+    --neutral-200: #334155;
+    --neutral-300: #475569;
+    --neutral-400: #64748b;
+    --neutral-500: #94a3b8;
+    --neutral-600: #cbd5e1;
+    --neutral-700: #e2e8f0;
+    --neutral-800: #f1f5f9;
+    --neutral-900: #f8fafc;
+  }
+  
+  .dark-mode-auto {
+    background-color: var(--neutral-900);
+    color: var(--neutral-100);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .animate-fade-in,
+  .animate-fade-out,
+  .animate-slide-in-up,
+  .animate-slide-in-down,
+  .animate-scale-in,
+  .animate-bounce,
+  .animate-rotate,
+  .animate-pulse {
+    animation: none !important;
+  }
+}
+
+/* Landscape Orientation */
+@media (orientation: landscape) and (height <= 500px) {
+  .landscape-compact {
+    padding: var(--space-2);
+    margin: var(--space-2);
+  }
+  
+  .landscape-hidden {
+    display: none;
+  }
+  
+  .landscape-visible {
+    display: block;
+  }
+}
+
+/* Portrait Orientation */
+@media (orientation: portrait) and (width <= 500px) {
+  .portrait-compact {
+    padding: var(--space-2);
+    margin: var(--space-2);
+  }
+  
+  .portrait-hidden {
+    display: none;
+  }
+  
+  .portrait-visible {
+    display: block;
+  }
+}
+
+/* Touch Device Support */
+@media (hover: none) and (pointer: coarse) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .touch-spacing {
+    margin: var(--space-3);
+    padding: var(--space-3);
+  }
+  
+  .touch-hidden {
+    display: none;
+  }
+  
+  .touch-visible {
+    display: block;
+  }
+}
+
+/* Hover Device Support */
+@media (hover: hover) and (pointer: fine) {
+  .hover-only {
+    display: block;
+  }
+  
+  .hover-hidden {
+    display: none;
+  }
+}
+
+/* Focus Visible Support */
+@media (prefers-reduced-motion: no-preference) {
+  .focus-visible:focus-visible {
+    outline: 2px solid var(--primary-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Container Query Support (Future) */
+@container (min-width: 400px) {
+  .container-responsive {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container (min-width: 600px) {
+  .container-responsive {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@container (min-width: 800px) {
+  .container-responsive {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Custom Breakpoint Utilities */
+.breakpoint-indicator::after {
+  content: 'mobile';
+  position: fixed;
+  top: 0;
+  right: 0;
+  background: var(--primary-500);
+  color: white;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-xs);
+  z-index: var(--z-tooltip);
+}
+
+@media (min-width: var(--breakpoint-sm)) {
+  .breakpoint-indicator::after {
+    content: 'sm';
+  }
+}
+
+@media (min-width: var(--breakpoint-md)) {
+  .breakpoint-indicator::after {
+    content: 'md';
+  }
+}
+
+@media (min-width: var(--breakpoint-lg)) {
+  .breakpoint-indicator::after {
+    content: 'lg';
+  }
+}
+
+@media (min-width: var(--breakpoint-xl)) {
+  .breakpoint-indicator::after {
+    content: 'xl';
+  }
+}
+
+@media (min-width: var(--breakpoint-2xl)) {
+  .breakpoint-indicator::after {
+    content: '2xl';
+  }
+}

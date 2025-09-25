@@ -1,0 +1,62 @@
+# Docker Compose configuration for Angular UI - Staging Environment
+version: '3.8'
+
+services:
+  trading-optimizer-ui-staging:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: trading-optimizer-ui-staging
+    ports:
+      - "8081:80"
+    environment:
+      - NODE_ENV=staging
+      - API_URL=https://api-staging.trading-optimizer.com/api/v1
+      - WS_URL=wss://api-staging.trading-optimizer.com
+      - SENTRY_DSN=${SENTRY_DSN_STAGING}
+      - GA_TRACKING_ID=${GA_TRACKING_ID_STAGING}
+    networks:
+      - staging-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    labels:
+      - "environment=staging"
+      - "service=ui"
+      - "traefik.enable=true"
+      - "traefik.http.routers.ui-staging.rule=Host(`staging-ui.trading-optimizer.com`)"
+      - "traefik.http.routers.ui-staging.entrypoints=websecure"
+      - "traefik.http.routers.ui-staging.tls.certresolver=letsencrypt"
+      - "traefik.http.services.ui-staging.loadbalancer.server.port=80"
+
+  # Reverse proxy for staging
+  traefik-staging:
+    image: traefik:v2.10
+    container_name: traefik-staging
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080" # Traefik dashboard
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik-staging.yml:/etc/traefik/traefik.yml:ro
+      - ./ssl:/etc/ssl/certs:ro
+    networks:
+      - staging-network
+    restart: unless-stopped
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.traefik.rule=Host(`traefik-staging.trading-optimizer.com`)"
+      - "traefik.http.routers.traefik.entrypoints=websecure"
+      - "traefik.http.routers.traefik.service=api@internal"
+      - "traefik.http.routers.traefik.tls.certresolver=letsencrypt"
+
+networks:
+  staging-network:
+    driver: bridge
+    name: trading-staging-network

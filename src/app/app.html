@@ -1,0 +1,23 @@
+<!-- Angular Migration - Trading Strategy Optimization Platform -->
+<div class="app-shell">
+  <!-- Main Navigation -->
+  <app-main-navigation *ngIf="showNavigation$ | async"></app-main-navigation>
+
+  <!-- Breadcrumbs removed to avoid duplicate bar under header -->
+  <!-- Breadcrumbs now render inside the header component -->
+
+  <!-- Main Content Area -->
+  <div class="app-content">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Global Notifications -->
+  <app-notification></app-notification>
+
+  <!-- Global Loading Spinner -->
+  <div *ngIf="isLoading$ | async" class="fixed inset-0 bg-black bg-opacity-25 flex items-center justify-center z-50">
+    <div class="bg-white rounded-lg p-6 shadow-lg">
+      <app-loading-spinner size="lg" message="Loading..."></app-loading-spinner>
+    </div>
+  </div>
+</div>

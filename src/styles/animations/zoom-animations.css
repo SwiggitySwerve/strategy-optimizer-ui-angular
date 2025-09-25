@@ -1,0 +1,40 @@
+/* Zoom Animations - Trading Strategy Optimization Platform */
+
+/* Import design system variables */
+@import url('../design-system.css');
+
+/* Zoom Animations */
+@keyframes zoomIn {
+  0% {
+    opacity: 0%;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  50% {
+    opacity: 100%;
+  }
+}
+
+@keyframes zoomOut {
+  0% {
+    opacity: 100%;
+  }
+
+  50% {
+    opacity: 0%;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  100% {
+    opacity: 0%;
+  }
+}
+
+/* Zoom Animation Classes */
+.animate-zoom-in {
+  animation: zoomIn var(--transition-base) ease-out;
+}
+
+.animate-zoom-out {
+  animation: zoomOut var(--transition-base) ease-in;
+}

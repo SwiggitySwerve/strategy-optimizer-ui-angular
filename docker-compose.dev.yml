@@ -1,0 +1,103 @@
+# Docker Compose configuration for Angular development
+version: '3.8'
+
+services:
+  trading-optimizer-ui-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      target: development
+    container_name: trading-optimizer-ui-dev
+    ports:
+      - "4200:4200"
+    environment:
+      - NODE_ENV=development
+      - API_URL=http://localhost:3000/api/v1
+      - WS_URL=ws://localhost:3000
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - trading-network
+    restart: unless-stopped
+    command: npm start
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4200"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Development API server (if available)
+  trading-optimizer-api-dev:
+    image: node:18-alpine
+    container_name: trading-optimizer-api-dev
+    working_dir: /app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=postgresql://user:password@postgres:5432/trading_db
+    volumes:
+      - ../optimizer-api:/app
+    networks:
+      - trading-network
+    restart: unless-stopped
+    command: >
+      sh -c "
+        npm install &&
+        npm run start:dev
+      "
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: trading-postgres-dev
+    environment:
+      - POSTGRES_DB=trading_db
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "5432:5432"
+    networks:
+      - trading-network
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d trading_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: trading-redis-dev
+    ports:
+      - "6379:6379"
+    networks:
+      - trading-network
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+networks:
+  trading-network:
+    driver: bridge
+    name: trading-dev-network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

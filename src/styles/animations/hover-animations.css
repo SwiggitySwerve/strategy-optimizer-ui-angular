@@ -1,0 +1,48 @@
+/* Hover Animations - Trading Strategy Optimization Platform */
+
+/* Import design system variables */
+@import url('../design-system.css');
+
+/* Hover Animations */
+@keyframes hoverUp {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hoverDown {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes hoverScale {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* Hover Animation Classes */
+.hover-up:hover {
+  animation: hoverUp var(--transition-fast) ease-out forwards;
+}
+
+.hover-down:hover {
+  animation: hoverDown var(--transition-fast) ease-out forwards;
+}
+
+.hover-scale:hover {
+  animation: hoverScale var(--transition-fast) ease-out forwards;
+}
